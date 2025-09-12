@@ -2,11 +2,11 @@ const boards = document.querySelectorAll(".board");
 const cards = document.querySelectorAll(".card");
 
 const dragStart = (e) => {
-  e.dataTransfer.setData("text/plain", e.target.id);
+  e.dataTransfer.setData("text/plain", e.currentTarget.id);
 };
 
 const dragEnd = (e) => {
-  console.log("Drag Has Ended For : ✅ : ", e.target.textContent);
+  console.log("Drag Has Ended For : ✅ : ", e.currentTarget.textContent);
 };
 
 const dragEnter = (e) => {
@@ -26,8 +26,8 @@ const dragDrop = (e) => {
     const id = e.dataTransfer.getData("text/plain") ; 
     const cardGettingMoved = document.getElementById(id) ; 
 
-    e.target.appendChild(cardGettingMoved) ; 
-    console.log("Getting Dropped In : ", e.target.classList) ; 
+    e.currentTarget.appendChild(cardGettingMoved) ; 
+    console.log("Getting Dropped In : ", e.currentTarget.textContent) ; 
 }
 
 for (const cardElement of cards) {
