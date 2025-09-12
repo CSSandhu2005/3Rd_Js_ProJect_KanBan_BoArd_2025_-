@@ -10,25 +10,25 @@ const dragEnd = (e) => {
 };
 
 const dragEnter = (e) => {
-  e.preventDefault(); 
+  e.preventDefault();
+  e.currentTarget.classList.add("over");
 };
 
 const dragOver = (e) => {
-    e.preventDefault() ; /* Basically allows another element to drop over another elemnet which browsers genrally don't allow*/
-    e.target.classList.add("over") ; 
-}
+  e.preventDefault(); /* Basically allows another element to drop over another elemnet which browsers genrally don't allow*/
+};
 
 const dragLeave = (e) => {
-    e.target.classList.remove("over") ; 
-}
+  e.currentTarget.classList.remove("over");
+};
 
 const dragDrop = (e) => {
-    const id = e.dataTransfer.getData("text/plain") ; 
-    const cardGettingMoved = document.getElementById(id) ; 
-
-    e.currentTarget.appendChild(cardGettingMoved) ; 
-    console.log("Getting Dropped In : ", e.currentTarget.textContent) ; 
-}
+  const id = e.dataTransfer.getData("text/plain");
+  const cardGettingMoved = document.getElementById(id);
+  e.currentTarget.classList.remove("over");
+  e.currentTarget.appendChild(cardGettingMoved);
+  console.log("Getting Dropped In : ", e.currentTarget.textContent);
+};
 
 for (const cardElement of cards) {
   cardElement.addEventListener("dragstart", dragStart);
